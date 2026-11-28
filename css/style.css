@@ -30,6 +30,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 body {
@@ -37,6 +38,15 @@ body {
     color: var(--text-color);
     background-color: var(--bg-light);
     line-height: 1.6;
+    overflow-x: hidden;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+.about-section,
+.booking-section {
     overflow-x: hidden;
 }
 
@@ -461,7 +471,7 @@ img {
     min-height: 80vh;
     display: flex;
     align-items: center;
-    background-image: url('images/hero_background.jpg');
+    background-image: url('../images/hero_background.jpg');
     background-size: cover;
     background-position: center;
     color: var(--white);
@@ -474,7 +484,7 @@ img {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(92, 58, 65, 0.45) 0%, rgba(255, 209, 220, 0.45) 100%);
+    background: linear-gradient(135deg, rgba(58, 30, 36, 0.65) 0%, rgba(92, 58, 65, 0.45) 100%);
     z-index: 1;
 }
 
@@ -797,6 +807,8 @@ img {
     font-size: 0.9rem;
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
     border-bottom: 1px dashed rgba(92, 58, 65, 0.1);
     padding-bottom: 6px;
 }
@@ -804,6 +816,8 @@ img {
 .gen-service-col ul li span:nth-child(2) {
     font-weight: 600;
     color: var(--deep-text);
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 /* --- Decorative Tulip Banner --- */
@@ -958,29 +972,28 @@ img {
 }
 
 .testimonials-slider {
+    display: grid;
     position: relative;
-    height: 220px;
-    overflow: hidden;
 }
 
 .testimonial-slide {
-    position: absolute;
-    top: 0;
-    left: 0;
+    grid-area: 1 / 1;
     width: 100%;
-    height: 100%;
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transition: opacity 0.5s ease, visibility 0.5s ease;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     text-align: center;
 }
 
 .testimonial-slide.active {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
 }
 
 .rating {
@@ -1166,6 +1179,8 @@ img {
 }
 
 .form-success-message.active {
+    position: relative;
+    min-height: 360px;
     transform: translateY(0);
 }
 
@@ -1326,10 +1341,14 @@ img {
 
 .brand-col .logo-text {
     color: var(--white);
+    background: none;
+    -webkit-text-fill-color: var(--white);
 }
 
 .brand-col .logo-subtext {
     color: var(--primary-pink);
+    background: none;
+    -webkit-text-fill-color: var(--primary-pink);
 }
 
 .footer-desc {
@@ -1445,6 +1464,11 @@ img {
     .hero-title {
         font-size: 2.8rem;
     }
+
+    .nav-menu {
+        gap: 20px;
+        padding: 8px 18px;
+    }
     
     .about-grid {
         gap: 30px;
@@ -1469,41 +1493,26 @@ img {
     }
 }
 
-@media (max-width: 768px) {
-    .section-padding {
-        padding: 50px 0;
-    }
-    
-    .section-title {
-        font-size: 1.8rem;
-    }
-    
-    /* Logo responsive */
-    .logo-image {
-        height: 50px;
-    }
-    
-    .logo-image-footer {
-        height: 70px;
-    }
-    
-    /* Mobile Navigation toggle */
+@media (max-width: 992px) {
+    /* Mobile & Tablet Navigation toggle */
     .hamburger-menu {
         display: flex;
     }
     
     .nav-menu {
         position: fixed;
-        top: 75px;
+        top: 0;
         left: -100%;
         width: 100%;
-        height: calc(100vh - 75px);
+        height: 100vh;
+        height: 100dvh;
         background-color: var(--white);
+        border-radius: 0;
         flex-direction: column;
         justify-content: flex-start;
         align-items: center;
-        padding: 50px 20px;
-        gap: 25px;
+        padding: 100px 24px 40px;
+        gap: 22px;
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
         transition: left 0.4s ease;
         overflow-y: auto;
@@ -1520,7 +1529,43 @@ img {
     
     .nav-btn {
         width: 80%;
-        margin-top: 15px;
+        max-width: 280px;
+        margin-top: 10px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-image-wrapper {
+        max-width: 500px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .booking-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-padding {
+        padding: 50px 0;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    /* Logo responsive */
+    .logo-image {
+        height: 50px;
+    }
+    
+    .logo-image-footer {
+        height: 70px;
     }
     
     /* Hero */
@@ -1546,6 +1591,7 @@ img {
     .hero-buttons {
         justify-content: center;
         flex-direction: column;
+        align-items: center;
         gap: 15px;
     }
     
@@ -1555,18 +1601,13 @@ img {
     }
     
     /* About */
-    .about-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-    
-    .about-image-wrapper {
-        max-width: 500px;
-        margin: 0 auto;
-    }
-    
     .about-img {
         height: 350px;
+    }
+
+    .floating-badge {
+        right: 10px;
+        bottom: -15px;
     }
     
     /* Services */
@@ -1593,6 +1634,23 @@ img {
     .gallery-item {
         height: 250px;
     }
+
+    .gallery-overlay {
+        opacity: 1;
+        background: linear-gradient(to top, rgba(92, 58, 65, 0.88) 0%, rgba(92, 58, 65, 0.15) 55%, transparent 100%);
+        justify-content: flex-end;
+        padding: 15px;
+    }
+
+    .gallery-overlay h4,
+    .gallery-overlay span {
+        transform: translateY(0);
+    }
+
+    .gallery-overlay h4 {
+        font-size: 1.05rem;
+        margin-bottom: 4px;
+    }
     
     .filter-btn {
         font-size: 0.8rem;
@@ -1600,11 +1658,6 @@ img {
     }
     
     /* Booking & Contact */
-    .booking-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-    
     .form-row {
         grid-template-columns: 1fr;
         gap: 0;
@@ -1639,11 +1692,11 @@ img {
     
     /* Testimonials */
     .slider-wrapper {
-        padding: 40px 25px;
+        padding: 35px 25px;
     }
     
     .testimonials-slider {
-        height: 250px;
+        height: auto;
     }
     
     .testimonial-text {
@@ -1676,11 +1729,20 @@ img {
     .logo-image {
         height: 45px;
     }
+
+    .logo-text {
+        font-size: 1.7rem;
+    }
     
     /* Hero Section */
     .hero-section {
         min-height: 60vh;
-        padding: 60px 0;
+        padding: 60px 0 80px;
+    }
+
+    .hero-subtitle {
+        font-size: 0.75rem;
+        letter-spacing: 1.5px;
     }
     
     .hero-title {
@@ -1713,13 +1775,18 @@ img {
     }
     
     /* About Section */
+    .about-image-card {
+        transform: none;
+        padding: 10px;
+    }
+
     .about-img {
-        height: 300px;
+        height: 280px;
     }
     
     .floating-badge {
         bottom: -10px;
-        right: -10px;
+        right: 10px;
         padding: 10px 15px;
         font-size: 0.85rem;
     }
@@ -1758,7 +1825,7 @@ img {
     }
     
     .gallery-item {
-        height: 280px;
+        height: 260px;
     }
     
     .gallery-filter-buttons {
@@ -1772,11 +1839,11 @@ img {
     
     /* Testimonials */
     .slider-wrapper {
-        padding: 30px 20px;
+        padding: 30px 18px;
     }
     
     .testimonials-slider {
-        height: 300px;
+        height: auto;
     }
     
     .testimonial-text {
@@ -1784,11 +1851,11 @@ img {
     }
     
     .slider-controls {
-        top: auto;
-        bottom: -15px;
-        left: 20%;
-        right: 20%;
+        position: static;
         transform: none;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
     }
     
     .slider-btn {
@@ -1830,6 +1897,7 @@ img {
         flex-direction: column;
         text-align: center;
         gap: 10px;
+        align-items: center;
     }
     
     .contact-icon {
@@ -1861,6 +1929,7 @@ img {
         flex-direction: column;
         text-align: center;
         gap: 10px;
+        padding-bottom: 65px;
     }
     
     .newsletter-form {

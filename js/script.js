@@ -11,26 +11,44 @@ document.addEventListener('DOMContentLoaded', () => {
     const navMenu = document.getElementById('navMenu');
 
     if (hamburgerBtn && navMenu) {
+        const closeMenu = () => {
+            hamburgerBtn.classList.remove('active');
+            navMenu.classList.remove('active');
+            document.body.classList.remove('menu-open');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+        };
+
         hamburgerBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            hamburgerBtn.classList.toggle('active');
-            navMenu.classList.toggle('active');
+            const isOpen = navMenu.classList.toggle('active');
+            hamburgerBtn.classList.toggle('active', isOpen);
+            document.body.classList.toggle('menu-open', isOpen);
+            hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
         });
 
         // Close menu when clicking ANY link or button inside navMenu
         const allNavLinks = navMenu.querySelectorAll('a');
         allNavLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                hamburgerBtn.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
+            link.addEventListener('click', closeMenu);
         });
 
         // Close menu when clicking outside
         document.addEventListener('click', (e) => {
             if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburgerBtn.contains(e.target)) {
-                hamburgerBtn.classList.remove('active');
-                navMenu.classList.remove('active');
+                closeMenu();
+            }
+        });
+
+        // Close menu on Escape key or resize above mobile breakpoint
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+                closeMenu();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 992 && navMenu.classList.contains('active')) {
+                closeMenu();
             }
         });
     }
